@@ -1,0 +1,361 @@
+/* =========================================================
+   Project 2: Responsive Web Layout
+   Mobile-first CSS -> min-width media queries scale it UP
+   ========================================================= */
+
+:root {
+  --color-primary: #1b3a5c;
+  --color-accent: #2f80ed;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #22303f;
+  --color-muted: #5c6b7a;
+  --radius: 12px;
+  --max-width: 1100px;
+
+  /* Fluid spacing / type built with clamp(): min, ideal(vw), max */
+  --space-section: clamp(2.5rem, 6vw, 5rem);
+  --font-h1: clamp(2rem, 5vw + 1rem, 3.5rem);
+  --font-h2: clamp(1.5rem, 3vw + 0.5rem, 2.25rem);
+  --font-body: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  font-size: var(--font-body);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 1.25rem; /* fluid-ish via rem, safe on all widths */
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75em;
+}
+
+h1 { font-size: var(--font-h1); }
+h2 { font-size: var(--font-h2); }
+
+code {
+  background: rgba(0,0,0,0.06);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS - min 44x44 touch target (thumb-friendly)
+   --------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: #1c66d0;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------
+   HEADER (Grid: logo <-> hamburger, nav collapses on mobile)
+   --------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: 0.9rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.logo span {
+  color: var(--color-accent);
+}
+
+/* Hamburger button - always a min 44x44 tap target */
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  justify-self: end;
+}
+
+.nav-toggle .bar {
+  width: 26px;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Animate to an X when nav is open */
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile nav: hidden drawer, shown as flex column when open */
+.primary-nav {
+  grid-column: 1 / -1;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.primary-nav.is-open {
+  max-height: 400px;
+}
+
+.primary-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.primary-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-text);
+  border-radius: 8px;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  background: rgba(47, 128, 237, 0.1);
+  color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------
+   HERO
+   --------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  text-align: center;
+  padding: var(--space-section) 1.25rem;
+}
+
+.hero-content {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.hero p {
+  font-size: clamp(1rem, 0.4vw + 0.95rem, 1.25rem);
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------------------------------------------------------
+   SECTIONS (shared vertical rhythm)
+   --------------------------------------------------------- */
+.about,
+.projects,
+.skills,
+.contact {
+  padding: var(--space-section) 0;
+}
+
+.about {
+  background: var(--color-surface);
+}
+
+.contact {
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   CARD GRID -> CSS Grid (macro), each card uses Flexbox (micro)
+   Mobile-first: 1 column. Grows via media queries below.
+   --------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-icon {
+  font-size: 2rem;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ---------------------------------------------------------
+   SKILL TAGS -> Flexbox that wraps freely
+   --------------------------------------------------------- */
+.skill-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-tags li {
+  background: var(--color-surface);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------- */
+.site-footer {
+  background: var(--color-primary);
+  color: rgba(255,255,255,0.85);
+  padding: 2rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+/* =========================================================
+   BREAKPOINT: TABLET (min-width: 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+
+  .header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  /* Hamburger disappears, nav becomes a normal row */
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    grid-column: auto;
+    max-height: none;
+    overflow: visible;
+    justify-self: end;
+  }
+
+  .primary-nav ul {
+    flex-direction: row;
+    padding: 0;
+    gap: 0.5rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================================
+   BREAKPOINT: DESKTOP (min-width: 1024px)
+   ========================================================= */
+@media (min-width: 1024px) {
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}

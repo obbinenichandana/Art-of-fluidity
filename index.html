@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- The Key to the Kingdom: real viewport, not the 980px lie -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Web Layout | Project 2 - Project Adda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER (Grid: logo | nav) ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="logo">Project<span>Adda</span></a>
+
+      <!-- Hamburger trigger -->
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Nav: hidden drawer on mobile, flex row on desktop -->
+      <nav class="primary-nav" id="primaryNav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <h1>The Art of Fluidity</h1>
+      <p>Building responsive architectures from the content out — one breakpoint at a time.</p>
+      <a href="#projects" class="btn">View Projects</a>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2>About This Layout</h2>
+      <p>
+        This page is mobile-first: base styles target small screens,
+        and <code>@media (min-width: 768px)</code> / <code>@media (min-width: 1024px)</code>
+        queries progressively enhance the layout for tablets and desktops.
+        Content is like water — it becomes the shape of whatever container it's poured into.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS (CSS Grid = macro layout) ============ -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <h2>Featured Cards</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <div class="card-icon">📱</div>
+          <h3>Mobile Core</h3>
+          <p>Base CSS written for the smallest screen first, then layered upward.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧩</div>
+          <h3>Grid + Flexbox</h3>
+          <p>Grid is the house (macro layout). Flexbox is the furniture inside each room (micro layout).</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🔤</div>
+          <h3>Fluid Typography</h3>
+          <p>Font sizes scale smoothly with <code>clamp()</code> instead of jumping between fixed steps.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🍔</div>
+          <h3>Hamburger Nav</h3>
+          <p>A single toggle button collapses navigation into a drawer on small screens.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">👆</div>
+          <h3>Thumb-Friendly</h3>
+          <p>Every tap target is at least 44×44px, positioned in the easy-reach zone.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">♿</div>
+          <h3>Accessible</h3>
+          <p>No zoom locks, no <code>user-scalable=no</code>. Users stay in control up to 500%.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS (Flexbox row that wraps) ============ -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <h2>Key Skills Practiced</h2>
+      <ul class="skill-tags">
+        <li>CSS Media Queries</li>
+        <li>Mobile-First Design</li>
+        <li>CSS Grid</li>
+        <li>Flexbox</li>
+        <li>Fluid Units (%, rem, vw)</li>
+        <li>clamp()</li>
+        <li>Responsive Navigation</li>
+        <li>Accessibility</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p>Have feedback on this project? Reach out anytime.</p>
+      <a class="btn btn-outline" href="mailto:projectadda.tech@gmail.com">Say Hello</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Project Adda Industrial Training. Project 2 — Responsive Web Layout.</p>
+      <p>Built by Chandana Obbineni</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
